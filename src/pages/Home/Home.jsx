@@ -4,6 +4,7 @@ import { FeatureProducts } from './FeatureProducts';
 import { Category } from './Category';
 import { HowItWorks } from './HowItWorks';
 import {Faq} from './Faq';
+import { Footer } from './footer';
 export function Home(){
     return(
         <>
@@ -13,6 +14,7 @@ export function Home(){
             <Category />
             <HowItWorks />
             <Faq />
+            <Footer />
             
         </>
     );

@@ -3,6 +3,7 @@ import {Hero} from './Hero'
 import { FeatureProducts } from './FeatureProducts';
 import { Category } from './Category';
 import { HowItWorks } from './HowItWorks';
+import {Faq} from './Faq';
 export function Home(){
     return(
         <>
@@ -11,6 +12,7 @@ export function Home(){
             <FeatureProducts />
             <Category />
             <HowItWorks />
+            <Faq />
             
         </>
     );

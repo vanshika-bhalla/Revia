@@ -1,4 +1,3 @@
-
 export const faq = [{
     id: 1,
     ques:"Who can join CampusConnect ?",

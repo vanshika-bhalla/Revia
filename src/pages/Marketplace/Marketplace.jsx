@@ -1,0 +1,8 @@
+import './Marketplace.css'
+export function Marketplace(){
+    return(
+        <>
+            <h1>Marketplace</h1>
+        </>
+    );
+}

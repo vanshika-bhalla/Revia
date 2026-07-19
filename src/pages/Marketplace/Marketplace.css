@@ -1,0 +1,144 @@
+.marketplace-brand{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: inherit;
+    margin-bottom: 40px;
+}
+
+.marketplace-brand h2{
+    color: #2563eb;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.marketplace-brand:hover{
+    opacity: 0.9;
+}
+
+.marketplace-container {
+    display: flex;
+    min-height: 100vh;
+    background-color: #f8fafc;
+}
+
+
+
+.marketplace-sidebar {
+    width: 260px;
+    background: #ffffff;
+    border-right: 1px solid #e5e7eb;
+    padding: 25px;
+}
+
+.marketplace-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 40px;
+}
+
+.marketplace-logo {
+    width: 45px;
+    height: 45px;
+}
+
+.marketplace-brand h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #2563eb;
+}
+
+
+.marketplace-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.marketplace-menu li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    color: #374151;
+    transition: 0.3s;
+}
+
+.marketplace-menu li:hover {
+    background: #2563eb;
+    color: white;
+}
+
+.marketplace-menu svg {
+    font-size: 18px;
+}
+
+
+.marketplace-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.marketplace-topbar {
+    height: 80px;
+    background: white;
+    border-bottom: 1px solid #e5e7eb;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 0 35px;
+}
+
+
+.marketplace-search {
+    width: 550px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    background: #f3f4f6;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+
+    padding: 12px 15px;
+}
+
+.marketplace-search input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 15px;
+}
+
+.search-icon {
+    color: #6b7280;
+}
+
+
+.marketplace-icons {
+    display: flex;
+    align-items: center;
+    gap: 55px;
+    margin-right: 40px;
+}
+
+.marketplace-icons svg {
+    font-size: 22px;
+    color: #374151;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.marketplace-icons svg:hover {
+    color: #2563eb;
+}

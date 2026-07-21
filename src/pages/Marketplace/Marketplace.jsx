@@ -2,7 +2,6 @@ import "./Marketplace.css";
 import logo from "../../assets/images/logo.png";
 
 import {
-  FaHome,
   FaStore,
   FaPlusCircle,
   FaHeart,
@@ -14,6 +13,7 @@ import {
 import { NavLink } from "react-router-dom";
 
 export function Marketplace() {
+
   return (
     <div className="marketplace-container">
 
@@ -28,52 +28,56 @@ export function Marketplace() {
           />
           <h2>CampusConnect</h2>
           </NavLink>
-          
         </div>
 
         <ul className="marketplace-menu">
           <li>
-            <FaHome />
-            <span>Dashboard</span>
+            <NavLink to='/marketplace'>
+              <FaStore />
+              <span>Marketplace</span>
+            </NavLink>
           </li>
 
           <li>
-            <FaStore />
-            <span>Marketplace</span>
+            <NavLink to='/sell'>
+              <FaPlusCircle />
+              <span>Sell Product</span>
+            </NavLink>
           </li>
 
           <li>
-            <FaPlusCircle />
-            <span>Sell Product</span>
+            <NavLink to='/wishlist'>
+              <FaHeart />
+              <span>Wishlist</span>
+            </NavLink>
           </li>
 
           <li>
-            <FaHeart />
-            <span>Wishlist</span>
+            <NavLink to='/msg'>
+              <FaEnvelope />
+              <span>Messages</span>
+            </NavLink>
           </li>
 
           <li>
-            <FaEnvelope />
-            <span>Messages</span>
+            <NavLink to='/notifications'>
+              <FaBell />
+              <span>Notifications</span>
+            </NavLink>
           </li>
 
           <li>
-            <FaBell />
-            <span>Notifications</span>
-          </li>
-
-          <li>
-            <FaUser />
-            <span>Profile</span>
+            <NavLink to='/profile'>
+              <FaUser />
+              <span>Profile</span>
+            </NavLink>
           </li>
         </ul>
 
       </aside>
 
-      {/* Main Section */}
       <div className="marketplace-main">
 
-        {/* Top Navbar */}
         <header className="marketplace-topbar">
 
           <div className="marketplace-search">
@@ -92,8 +96,6 @@ export function Marketplace() {
           </div>
 
         </header>
-
-   
 
       </div>
 

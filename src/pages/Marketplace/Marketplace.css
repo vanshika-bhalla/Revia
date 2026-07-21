@@ -1,15 +1,15 @@
 .marketplace-brand{
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 1px;
     text-decoration: none;
     color: inherit;
-    margin-bottom: 40px;
+    margin-bottom: 10px;
 }
 
 .marketplace-brand h2{
     color: #2563eb;
-    font-size: 24px;
+    font-size: 18px;
     font-weight: 700;
 }
 
@@ -32,37 +32,25 @@
     padding: 25px;
 }
 
-.marketplace-brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 40px;
-}
 
 .marketplace-logo {
     width: 45px;
     height: 45px;
-}
-
-.marketplace-brand h2 {
-    font-size: 20px;
-    font-weight: 700;
-    color: #2563eb;
-}
-
+} 
 
 .marketplace-menu {
     list-style: none;
     padding: 0;
     margin: 0;
+  
 }
 
 .marketplace-menu li {
     display: flex;
     align-items: center;
-    gap: 14px;
-    padding: 14px 16px;
-    margin-bottom: 10px;
+    gap: 12px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
     border-radius: 10px;
     cursor: pointer;
     font-size: 16px;
@@ -75,9 +63,6 @@
     color: white;
 }
 
-.marketplace-menu svg {
-    font-size: 18px;
-}
 
 
 .marketplace-main {
@@ -96,6 +81,16 @@
     align-items: center;
 
     padding: 0 35px;
+}
+.marketplace-menu a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: inherit;
+    width: 100%;
+    padding: 3px 1px;
+    border-radius: 10px;
 }
 
 

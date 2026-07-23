@@ -1,5 +1,6 @@
 import "./FeatureProducts.css";
 import {products} from "../../data/products";
+import { NavLink } from "react-router-dom";
 
 export function FeatureProducts() {
   return (
@@ -7,7 +8,9 @@ export function FeatureProducts() {
 
       <div className="featured-heading">
         <p className="feature-heading">Featured Products</p>
-        <button>View All</button>
+        <NavLink to='/marketplace'>
+          <button>View All</button>
+        </NavLink>
       </div>
 
       <div className="products-container">

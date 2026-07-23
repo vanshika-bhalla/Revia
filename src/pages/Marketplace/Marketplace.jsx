@@ -46,13 +46,6 @@ export function Marketplace() {
           </li>
 
           <li>
-            <NavLink to='/wishlist'>
-              <FaHeart />
-              <span>Wishlist</span>
-            </NavLink>
-          </li>
-
-          <li>
             <NavLink to='/msg'>
               <FaEnvelope />
               <span>Messages</span>

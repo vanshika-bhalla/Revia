@@ -3,7 +3,7 @@ import './App.css';
 import { Routes, Route } from 'react-router-dom';
 import { Auth } from './pages/Auth/auth';
 import { Marketplace } from './pages/Marketplace/Marketplace';
-
+import { Sell } from './pages/sell/Sell';
 function App() {
 
 
@@ -12,6 +12,7 @@ function App() {
       <Route path="/" element={<Home/>}></Route>
       <Route path="/auth" element={<Auth/>}></Route>
       <Route path="/marketplace" element={<Marketplace/>}></Route>
+      <Route path="/sell" element={<Sell/>}></Route>
     </Routes>
   )
 }

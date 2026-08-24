@@ -11,12 +11,13 @@ export function MarketplaceTopbar(){
         <header className="marketplace-topbar">
         
                   <div className="marketplace-search">
-                    <FaSearch className="search-icon" />
-        
                     <input
                       type="text"
                       placeholder="Search products..."
                     />
+                    <FaSearch className="search-icon" />
+        
+                    
                   </div>
         
                   <div className="marketplace-icons">

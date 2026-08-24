@@ -9,13 +9,7 @@ export function Hero() {
             CampusConnect helps students buy and sell used books, electronics,
             stationery and much more safely within their college.
           </p>
-          <div className="search-box">
-            <input
-              type="text"
-              placeholder="Search for textbooks,calculators..."
-            />
-            <button>Search</button>
-          </div>
+          
           <div className="hero-info">
             <span>✔ College email verified</span>
             <span>✔ Free forever for students</span>

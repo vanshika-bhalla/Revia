@@ -1,6 +1,20 @@
-import {products} from '../../data/products'
-
+import axios from "axios";
+import { useState,useEffect } from 'react';
 export function ProductCard(){
+  const [products, setProducts] = useState([]);
+
+  useEffect(()=>{
+    axios
+    .get("http://localhost:3000/products?limit=5")
+    .then((res)=>{
+      console.log(res.data);
+      setProducts(res.data.products);
+      
+    })
+    .catch((err)=>{
+      console.log(err);
+    });
+  },[]);
     return (
            
      <div className="market-container">

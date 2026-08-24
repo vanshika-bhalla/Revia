@@ -1,6 +1,17 @@
 /* ===========================
    Page Heading
 =========================== */
+.sell-page{
+    display: flex;
+    min-height: 100vh;
+    background: #f8fafc;
+}
+
+.sell-main{
+    flex: 1;
+    padding: 30px;
+    overflow-y: auto;
+}
 
 .page-heading{
     max-width: 900px;

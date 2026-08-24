@@ -1,7 +1,51 @@
-
+import axios from 'axios';
+import { useState } from 'react';
 export function ProductForm() {
+  const [formData,setFormData] = useState({
+    image:"",
+    title:"",
+    description:"",
+    category:"",
+    price:"",
+    condition:"",
+    department:"",
+    location:"",
+    negotiable:false,
+  })
+  const handleChange = (e) =>{
+    const {name, value, type, checked} = e.target;
+    setFormData({
+      ...formData,
+      [name]: type === "checkbox" ? checked:value
+    });
+  };
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    try{
+      const response = await axios.post("http://localhost:3000/products",formData);
+      console.log(response.data);
+      alert("Product published successfully");
+
+      setFormData({
+        image:"",
+        title:"",
+        description:"",
+        category:"",
+        price:"",
+        condition:"",
+        department:"",
+        location:"",
+        negotiable:false,
+      });
+    }catch(err){
+      console.log(err);
+      alert("Failed to publish product");
+    }
+  };
   return (
-    <form className="product-form">
+    <form className="product-form"
+    onSubmit={handleSubmit}>
 
       {/* Page Heading */}
       <header className="page-heading">
@@ -28,14 +72,21 @@ export function ProductForm() {
         <label>Product Title</label>
         <input
           id="title"
+          name="title"
           type="text"
           placeholder="e.g. Engineering Mathematics Book"
+          value={formData.title}
+          onChange={handleChange}
+          required
         />
 
         <label>Description</label>
         <textarea
           id="description"
+          name="description"
           placeholder="Describe your product..."
+          value={formData.description}
+          onChange={handleChange}
         ></textarea>
       </div>
 
@@ -45,15 +96,19 @@ export function ProductForm() {
         <div className="form-group">
           <label>Category</label>
 
-          <select id="category">
-            <option>Books</option>
-            <option>Electronics</option>
-            <option>Furniture</option>
-            <option>Stationery</option>
-            <option>Calculator</option>
-            <option>Sports</option>
-            <option>Clothing</option>
-            <option>Others</option>
+          <select id="category"
+          name="category"
+          value={formData.category}
+          onChange={handleChange}
+          required>
+            <option value="Books">Books</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Furniture">Furniture</option>
+            <option value="Stationery">Stationery</option>
+            <option value="Calculator">Calculator</option>
+            <option value="Sports">Sports</option>
+            <option value="Clothing">Clothing</option>
+            <option value="Others">Others</option>
           </select>
         </div>
 
@@ -62,8 +117,13 @@ export function ProductForm() {
 
           <input
             id="price"
+            name="price"
             type="text"
             placeholder="₹ 0"
+            value={formData.price}
+            onChange={handleChange}
+            min="0"
+            required
           />
         </div>
 
@@ -77,22 +137,39 @@ export function ProductForm() {
         <div className="condition-options">
 
           <label>
-            <input type="radio" name="condition" />
+            <input type="radio"
+            name="condition"
+            value="New"
+            checked={formData.condition === "New"}
+            onChange={handleChange}
+            required />
             New
           </label>
 
           <label>
-            <input type="radio" name="condition" />
+            <input type="radio"
+            name="condition"
+            value="Like New"
+            checked={formData.condition === "Like New"}
+            onChange={handleChange} />
             Like New
           </label>
 
           <label>
-            <input type="radio" name="condition" />
+            <input type="radio"
+            name="condition"
+            value="Good"
+            checked={formData.condition === "Good"}
+            onChange={handleChange} />
             Good
           </label>
 
           <label>
-            <input type="radio" name="condition" />
+            <input type="radio"
+            name="condition"
+            value="Fair"
+            checked={formData.condition === "Fair"}
+            onChange={handleChange} />
             Fair
           </label>
 
@@ -108,8 +185,11 @@ export function ProductForm() {
 
           <input
             id="department"
+            name="department"
             type="text"
             placeholder="e.g. CSE"
+            value={formData.department}
+            onChange={handleChange}
           />
         </div>
 
@@ -118,8 +198,11 @@ export function ProductForm() {
 
           <input
             id="location"
+            name="location"
             type="text"
             placeholder="Hostel / Block"
+            value={formData.location}
+            onChange={handleChange}
           />
         </div>
 
@@ -129,7 +212,10 @@ export function ProductForm() {
       <div className="checkbox">
 
         <label>
-          <input type="checkbox" />
+          <input type="checkbox"
+          name="negotiable"
+          checked={formData.negotiable}
+          onChange={handleChange} />
           Price is Negotiable
         </label>
 
@@ -138,9 +224,24 @@ export function ProductForm() {
       {/* Buttons */}
       <div className="button-group">
 
+        
         <button
           type="button"
           className="cancel-btn"
+          onClick={() => {
+
+            setFormData({
+              title: "",
+              description: "",
+              category: "",
+              price: "",
+              condition: "",
+              department: "",
+              location: "",
+              negotiable: false
+            });
+
+          }}
         >
           Cancel
         </button>

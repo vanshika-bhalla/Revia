@@ -1,8 +1,23 @@
 import "./FeatureProducts.css";
-import {products} from "../../data/products";
 import { NavLink } from "react-router-dom";
+import axios from "axios";
+import { useEffect, useState } from "react";
 
 export function FeatureProducts() {
+  const [products, setProducts] = useState([]);
+
+  useEffect(()=>{
+    axios
+    .get("http://localhost:3000/products?limit=5")
+    .then((res)=>{
+      console.log(res.data);
+      setProducts(res.data.products);
+      
+    })
+    .catch((err)=>{
+      console.log(err);
+    });
+  },[]);
   return (
     <section className="featured-products" id="Features">
 

@@ -25,7 +25,7 @@ export function Auth() {
         <p className="signup-text">
           Don't have an account?
           <button className="signup-btn">
-            <NavLink to="/signup">
+            <NavLink to="/sign">
              Sign Up
              </NavLink>
            </button>

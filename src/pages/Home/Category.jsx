@@ -4,10 +4,10 @@ export function Category() {
   return (
     <>
       <section className="category-section">
-        <p className="subheading">Explore</p>
-        <p className="category-heading">Categories</p>
+        <p className="section-kicker">Browse by shelf</p>
+        <p className="category-heading">Find it the way you'd look for it</p>
         <p className="title">
-          Everything a student needs - sorted for how you actually search
+          Five shelves cover most of what changes hands on campus each semester.
         </p>
 
         <div className="category-container">

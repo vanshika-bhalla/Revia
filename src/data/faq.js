@@ -1,6 +1,6 @@
 export const faq = [{
     id: 1,
-    ques:"Who can join CampusConnect ?",
+    ques:"Who can join Revia ?",
     ans: " Any student with a valid college email. We verify domains during signup and every listing is tied to a verified profile."
 },{
     id: 2,

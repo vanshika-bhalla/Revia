@@ -1,29 +1,47 @@
-import './Sign.css';
+import './Auth.css';
 import { NavLink } from "react-router-dom";
+import mark from "../../assets/images/mark.svg";
+import { ThemeToggle } from "../../components/ThemeToggle/ThemeToggle";
+
 export function Sign() {
   return (
-    <div className="signup-container">
+    <div className="auth-screen">
+      <div className="auth-theme-toggle">
+        <ThemeToggle />
+      </div>
 
-      <h1>Create your account</h1>
-      <p className="signup-subtitle">Join your verified campus community</p>
+      <div className="auth-card">
+        <NavLink to="/" className="auth-brand">
+          <img src={mark} alt="" />
+          <span>Revia</span>
+        </NavLink>
 
-      <label>Full Name</label>
-      <input type="text" placeholder="Enter your full name" />
+        <h1>Create your account</h1>
+        <p className="auth-subtitle">Join your verified campus community</p>
 
-      <label>College Email</label>
-      <input type="email" placeholder="abc@mitsgwl.ac.in" />
+        <form onSubmit={(e) => e.preventDefault()}>
+          <label>Full Name</label>
+          <input type="text" placeholder="Enter your full name" />
 
-      <label>Password</label>
-      <input type="password" placeholder="Create a password" />
+          <label>College Email</label>
+          <input type="email" placeholder="abc@mitsgwl.ac.in" />
 
-      <label>Confirm Password</label>
-      <input type="text" placeholder="Confirm password" />
+          <label>Password</label>
+          <input type="password" placeholder="Create a password" />
 
-      <button className="create-btn">Create Account</button>
-      <p>
-        Already have an account?
-        <NavLink to="/auth">Login</NavLink>
-      </p>
+          <label>Confirm Password</label>
+          <input type="password" placeholder="Confirm password" />
+
+          <button type="submit" className="login-btn">Create account</button>
+        </form>
+
+        <p className="signup-text">
+          Already have an account?
+          <NavLink to="/auth" className="signup-link">Login</NavLink>
+        </p>
+      </div>
+
+      <p className="auth-footnote">We'll send a 6-digit code to your college email to verify you</p>
     </div>
   );
 }

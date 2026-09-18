@@ -1,36 +1,43 @@
 import "./Auth.css";
 import { NavLink } from "react-router";
-import { FcGoogle } from "react-icons/fc";
+import mark from "../../assets/images/mark.svg";
+import { ThemeToggle } from "../../components/ThemeToggle/ThemeToggle";
+
 export function Auth() {
   return (
-    <>
-      <div className="login-container">
-        <h1>Welcome to Revia</h1>
+    <div className="auth-screen">
+      <div className="auth-theme-toggle">
+        <ThemeToggle />
+      </div>
 
-        <p>Buy and Sell with verified students</p>
+      <div className="auth-card">
+        <NavLink to="/" className="auth-brand">
+          <img src={mark} alt="" />
+          <span>Revia</span>
+        </NavLink>
 
-        <label>College Email</label>
-        <input type="email" />
+        <h1>Welcome back</h1>
+        <p className="auth-subtitle">Buy and sell with verified students only</p>
 
-        <label>Password</label>
-        <input type="password" />
+        <form onSubmit={(e) => e.preventDefault()}>
+          <label>College Email</label>
+          <input type="email" placeholder="abc@mitsgwl.ac.in" />
 
-        <button className="login-btn">Login</button>
+          <label>Password</label>
+          <input type="password" placeholder="Enter your password" />
 
-        <button className="google-btn">
-          <FcGoogle />
-          <span>Continue with Google</span>
-        </button>
+          <button type="submit" className="login-btn">Login</button>
+        </form>
+
+        <div className="auth-divider"><span>or</span></div>
 
         <p className="signup-text">
           Don't have an account?
-          <button className="signup-btn">
-            <NavLink to="/sign">
-             Sign Up
-             </NavLink>
-           </button>
+          <NavLink to="/sign" className="signup-link">Sign up</NavLink>
         </p>
       </div>
-    </>
+
+      <p className="auth-footnote">Verified with your official college email address</p>
+    </div>
   );
 }

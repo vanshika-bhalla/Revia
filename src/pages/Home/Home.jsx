@@ -4,7 +4,7 @@ import { FeatureProducts } from './FeatureProducts';
 import { Category } from './Category';
 import { HowItWorks } from './HowItWorks';
 import {Faq} from './Faq';
-import { Footer } from './footer';
+import { Footer } from './Footer';
 export function Home(){
     return(
         <>

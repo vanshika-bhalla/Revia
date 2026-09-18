@@ -1,4 +1,4 @@
-import logo from '../../assets/images/logo.png'
+import mark from '../../assets/images/mark.svg'
 import { NavLink } from "react-router-dom";
 import {
   FaStore,
@@ -7,22 +7,20 @@ import {
   FaUser,
   FaEnvelope,
 } from "react-icons/fa";
+import { ThemeToggle } from "../ThemeToggle/ThemeToggle";
 
 export function MarketplaceSidebar(){
     return (
-        
       <aside className="marketplace-sidebar">
 
-        <div className="marketplace-brand">
-           <NavLink to="/" className="marketplace-brand">
-           <img
+        <NavLink to="/" className="marketplace-brand">
+          <img
             className="marketplace-logo"
-            src={logo}
-            alt="CampusConnect"
+            src={mark}
+            alt="Revia"
           />
-          <h2>CampusConnect</h2>
-          </NavLink>
-        </div>
+          <h2>Revia</h2>
+        </NavLink>
 
         <ul className="marketplace-menu">
           <li>
@@ -60,6 +58,10 @@ export function MarketplaceSidebar(){
             </NavLink>
           </li>
         </ul>
+
+        <div className="sidebar-footer">
+          <ThemeToggle />
+        </div>
 
       </aside>
     );

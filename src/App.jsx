@@ -1,7 +1,7 @@
 import {Home} from './pages/Home/Home'
 import './App.css';
 import { Routes, Route } from 'react-router-dom';
-import { Auth } from './pages/Auth/auth';
+import { Auth } from './pages/auth/Auth';
 import { Marketplace } from './pages/Marketplace/Marketplace';
 import { Sell } from './pages/sell/Sell';
 import { Sign } from './pages/auth/Sign';

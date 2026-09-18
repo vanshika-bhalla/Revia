@@ -5,7 +5,7 @@ export function HowItWorks(){
         <>
             <section className="work-container" id="How-it-Works">
 
-                <p className='sub-heading'>How CampusConnect works</p>
+                <p className='sub-heading'>How Revia works</p>
                 <p className='heading'>Three steps. Zero friction.</p>
                 <div className='steps-container'>
                     {steps.map((item)=>{

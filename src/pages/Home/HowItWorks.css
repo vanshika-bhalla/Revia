@@ -1,60 +1,24 @@
-.work-container{
-    padding: 70px 40px;
-    text-align: center;
-}
+.work-container{ max-width: 1180px; margin: 0 auto; padding: 60px 40px 80px; text-align: center; }
+.work-container .sub-heading{ font-size: 14px; font-weight: 600; color: var(--brick); margin-bottom: 8px; }
+.work-container .heading{ font-family: var(--font-display); font-size: 32px; font-weight: 600; margin-bottom: 56px; }
 
-.sub-heading{
-    color: #2563eb;
-    font-size: 18px;
-    font-weight: 600;
-    margin-bottom: 20px;
-    
-}
-
-.heading{
-    font-size: 35px;
-    font-weight: 600;
-    margin-bottom: 90px;
-    
-}
-
-.steps-container{
-    display: flex;
-    justify-content: center;
-    align-items: stretch;
-    gap: 25px;
-    margin-top: 40px;
-}
-
-.step-card{
-    width: 320px;
-    padding: 30px;
-    background: white;
-    border: 1px solid #e5e7eb;
-    border-radius: 12px;
-    text-align: left;
-    transition: 0.3s;
-}
-
-.step-card:hover{
-    transform: translateY(-6px);
-    box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+.steps-container{ display: flex; justify-content: center; align-items: stretch; gap: 0; margin-top: 20px; }
+.step-card{ position: relative; flex: 1; max-width: 320px; padding: 0 26px; text-align: left; }
+.step-card:not(:first-child)::before{
+  content: ""; position: absolute; top: 26px; left: 0; width: 100%; height: 1px; border-top: 1px dashed var(--border);
 }
 
 .step-number{
-    font-size: 42px;
-    font-weight: bold;
-    color: gray;
-    margin-bottom: 15px;
+  display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px;
+  margin-bottom: 22px; background: var(--ink); color: var(--paper); font-family: var(--font-display);
+  font-size: 18px; font-weight: 600; border-radius: 50%;
 }
 
-.process-title{
-    font-size: 22px;
-    font-weight: 600;
-    margin-bottom: 10px;
-}
+.process-title{ font-size: 19px; font-weight: 600; color: var(--text); margin-bottom: 10px; }
+.process-description{ color: var(--text-soft); line-height: 1.6; font-size: 15px; }
 
-.process-description{
-    color: #6b7280;
-    line-height: 26px;
+@media (max-width: 860px){
+  .steps-container{ flex-direction: column; gap: 34px; align-items: center; }
+  .step-card{ max-width: 420px; }
+  .step-card::before{ display: none; }
 }

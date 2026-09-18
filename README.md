@@ -1,6 +1,6 @@
-# CampusConnect 🎓
+# Revia 🎓 
 
-CampusConnect is a student marketplace web application built using React. It allows college students to buy and sell books, calculators, electronics, furniture, and other campus essentials within their college community.
+Revia is a student marketplace web application built using React. It allows college students to buy and sell books, calculators, electronics, furniture, and other campus essentials within their college community.
 
 This project is being developed as part of my React learning journey while following industry-standard project structure and component-based development.
 

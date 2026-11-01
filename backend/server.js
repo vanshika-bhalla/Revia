@@ -6,7 +6,7 @@ pool.query("SELECT 1")
     .then(()=> console.log("MYSQL connected"))
     .catch((err) => console.log("MYSQL connection failed: ",err.message));
 
-app.listen(3000,()=>{
-    console.log("server is running...")
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+    console.log(`server is running on port ${PORT}`);
 });
-

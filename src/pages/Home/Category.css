@@ -10,6 +10,8 @@
   border-top: 3px solid var(--mustard); border-radius: 0 0 var(--radius-s) var(--radius-s); cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-top-color 0.2s ease; text-align: left;
 }
+a.category-card{ display: block; text-decoration: none; color: inherit; }
+.category-card:focus-visible{ outline: 2px solid var(--brick); outline-offset: 3px; }
 .category-card:hover{ transform: translateY(-6px); box-shadow: var(--shadow-card); border-top-color: var(--brick); }
 
 .category-icon{ width: 44px; height: 44px; margin-bottom: 16px; color: var(--text); display: flex; align-items: center; font-size: 26px; }
@@ -17,3 +19,4 @@
 .category-card p:last-child{ color: var(--text-soft); font-size: 13px; }
 
 @media (max-width: 560px){ .category-section{ padding: 40px 20px 50px; } }
+

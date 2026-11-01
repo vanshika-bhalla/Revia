@@ -51,3 +51,24 @@
 @media (max-width: 560px) {
   .market-container { padding: 18px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
 }
+.market-no-image { display: flex; align-items: center; justify-content: center; background: var(--bg); color: var(--text-soft); font-size: 13px; }
+.market-badge { position: absolute; top: 18px; left: 18px; z-index: 1; padding: 3px 12px; border-radius: 20px; background: var(--mustard); color: #fff; font-size: 12px; font-weight: 600; }
+
+.notif-badge {
+  margin-left: auto; min-width: 18px; height: 18px; padding: 0 5px;
+  border-radius: 9px; background: var(--brick, #d64541); color: #fff;
+  font-size: 11px; font-weight: 600; line-height: 18px; text-align: center;
+}
+.notif-link { position: relative; }
+.notif-badge-dot { position: absolute; top: -8px; right: -10px; margin-left: 0; }
+
+/* category chips above the listings */
+.category-filter { display: flex; gap: 8px; flex-wrap: wrap; padding: 20px 32px 0; }
+.category-filter button {
+  padding: 7px 16px; border-radius: 999px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text-soft); font-size: 14px; cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.category-filter button:hover { border-color: var(--brick); color: var(--text); }
+.category-filter button.active { background: var(--brick); border-color: var(--brick); color: #fff; }
+@media (max-width: 760px) { .category-filter { padding: 14px 18px 0; } }

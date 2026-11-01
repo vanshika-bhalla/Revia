@@ -1,15 +1,21 @@
 import mark from '../../assets/images/mark.svg'
 import { NavLink } from "react-router-dom";
+import { useUnreadCount } from "../../hooks/useUnreadCount";
 import {
   FaStore,
   FaPlusCircle,
   FaBell,
   FaUser,
-  FaEnvelope,
+  FaHandshake,
+  FaUserShield,
 } from "react-icons/fa";
 import { ThemeToggle } from "../ThemeToggle/ThemeToggle";
+import { useAuth } from "../../context/useAuth";
 
 export function MarketplaceSidebar(){
+    const { user } = useAuth();
+    const unread = useUnreadCount();
+
     return (
       <aside className="marketplace-sidebar">
 
@@ -30,24 +36,29 @@ export function MarketplaceSidebar(){
             </NavLink>
           </li>
 
-          <li>
-            <NavLink to='/sell'>
-              <FaPlusCircle />
-              <span>Sell Product</span>
-            </NavLink>
-          </li>
+          {user?.role !== "admin" && (
+            <>
+              <li>
+                <NavLink to='/sell'>
+                  <FaPlusCircle />
+                  <span>Sell Product</span>
+                </NavLink>
+              </li>
 
-          <li>
-            <NavLink to='/msg'>
-              <FaEnvelope />
-              <span>Messages</span>
-            </NavLink>
-          </li>
+              <li>
+                <NavLink to='/deals'>
+                  <FaHandshake />
+                  <span>Deals &amp; Messages</span>
+                </NavLink>
+              </li>
+            </>
+          )}
 
           <li>
             <NavLink to='/notifications'>
               <FaBell />
               <span>Notifications</span>
+              {unread > 0 && <span className="notif-badge">{unread > 99 ? "99+" : unread}</span>}
             </NavLink>
           </li>
 
@@ -57,6 +68,15 @@ export function MarketplaceSidebar(){
               <span>Profile</span>
             </NavLink>
           </li>
+
+          {user?.role === "admin" && (
+            <li>
+              <NavLink to='/admin'>
+                <FaUserShield />
+                <span>Admin Panel</span>
+              </NavLink>
+            </li>
+          )}
         </ul>
 
         <div className="sidebar-footer">

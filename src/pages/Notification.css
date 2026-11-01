@@ -1,0 +1,70 @@
+.notifications-page {
+  max-width: 850px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+.notifications-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.notifications-header h1 {
+  margin: 0;
+}
+
+.notifications-header button {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.notifications-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.notification-item {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+}
+
+.notification-item.unread {
+  border-left: 4px solid #3977e8;
+  background: rgba(57, 119, 232, 0.08);
+}
+
+.notification-item small {
+  opacity: 0.7;
+}
+.notification-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.notification-body span { overflow-wrap: anywhere; }
+
+.notification-icon {
+  flex: none; display: grid; place-items: center;
+  width: 38px; height: 38px; border-radius: 50%;
+  background: rgba(57, 119, 232, 0.12); color: #3977e8;
+}
+.notification-icon.type-deal_accepted,
+.notification-icon.type-deal_completed { background: rgba(46,160,90,.14); color: #2ea05a; }
+.notification-icon.type-deal_declined,
+.notification-icon.type-deal_cancelled { background: rgba(214,69,65,.14); color: #d64541; }
+
+.notifications-empty { text-align: center; padding: 60px 20px; opacity: .7; }
+.notifications-empty svg { font-size: 28px; margin-bottom: 8px; }
+.notifications-error { color: #d64541; margin-bottom: 12px; }

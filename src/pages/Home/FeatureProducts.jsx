@@ -1,15 +1,16 @@
 import "./FeatureProducts.css";
-import { NavLink } from "react-router-dom";
-import axios from "axios";
+import { NavLink, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
+import api from "../../api/api";
 
 export function FeatureProducts() {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const navigate = useNavigate();
 
   useEffect(() => {
-    axios
-      .get("http://localhost:3000/products?limit=5")
+    api
+      .get("/products", { params: { limit: 5 } })
       .then((res) => {
         setProducts(res.data?.products || []);
       })
@@ -37,14 +38,22 @@ export function FeatureProducts() {
           <p className="products-empty">No listings yet — be the first to sell something.</p>
         )}
         {products.map((item) => (
-          <div className="product-card" key={item._id || item.id}>
+          <div
+            className="product-card"
+            key={item.id}
+            onClick={() => navigate(`/product/${item.id}`)}
+          >
             <span className="product-punch"></span>
-            <img src={item.image} alt={item.name} className="product-image" />
-            <span className="condition">{item.condition}</span>
-            <p className="product-name">{item.name}</p>
-            <p className="seller">Listed by {item.seller || "a verified student"}</p>
+            {item.image_url ? (
+              <img src={item.image_url} alt={item.title} className="product-image" />
+            ) : (
+              <div className="product-image product-no-image">No image</div>
+            )}
+            <span className="condition">{item.item_condition}</span>
+            <p className="product-name">{item.title}</p>
+            <p className="seller">Listed by {item.seller_name || "a verified student"}</p>
             <div className="price-section">
-              <span className="price">₹{item.price}</span>
+              <span className="price">₹{Number(item.price)}</span>
             </div>
           </div>
         ))}

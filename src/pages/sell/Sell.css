@@ -50,3 +50,8 @@
   .button-group button { width: 100%; }
   .condition-options { flex-direction: column; }
 }
+.photo-preview { display: block; width: 100%; max-width: 320px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-m); margin: 0 auto 10px; }
+.photo-upload-box input[type="file"] { width: auto; max-width: 100%; padding: 0; margin: 10px 0 0; }
+
+.photo-remove-btn { display: block; margin: 0 auto 4px; padding: 7px 16px; border: 1.5px solid var(--brick); background: transparent; color: var(--brick); border-radius: var(--radius-s); font-size: 13px; font-weight: 600; cursor: pointer; transition: background 0.15s ease, color 0.15s ease; }
+.photo-remove-btn:hover { background: var(--brick); color: var(--paper); }

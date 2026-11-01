@@ -1,9 +1,42 @@
 import "./Auth.css";
-import { NavLink } from "react-router";
+import { useState, useEffect } from "react";
+import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import mark from "../../assets/images/mark.svg";
-import { ThemeToggle } from "../../components/ThemeToggle/ThemeToggle";
+import { ThemeToggle } from "../../components/ThemeToggle/Themetoggle";
+import { useAuth } from "../../context/useAuth";
 
 export function Auth() {
+   const { login, loading, switchAccount, isAuthenticated } = useAuth();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [error, setError] = useState(location.state?.authError || "");
+  const [submitting, setSubmitting] = useState(false);
+    // already logged in: no need to show the login page again
+  useEffect(() => {
+    if (isAuthenticated) {
+      navigate("/marketplace", { replace: true });
+    }
+  }, [isAuthenticated, navigate]);
+  // show the error once, then clear it from the router state so it
+  // does not come back after a refresh
+  useEffect(() => {
+    if (location.state?.authError) {
+      navigate(location.pathname, { replace: true, state: null });
+    }
+  }, [location, navigate]);
+
+  async function handleGoogleLogin() {
+    setError("");
+    setSubmitting(true);
+
+    try {
+      await login();
+    } catch (err) {
+      setError(err?.message || "Google login start nahi hua. Please try again.");
+      setSubmitting(false);
+    }
+  }
+
   return (
     <div className="auth-screen">
       <div className="auth-theme-toggle">
@@ -17,27 +50,44 @@ export function Auth() {
         </NavLink>
 
         <h1>Welcome back</h1>
-        <p className="auth-subtitle">Buy and sell with verified students only</p>
+        <p className="auth-subtitle">
+          Buy and sell with verified students only
+        </p>
 
-        <form onSubmit={(e) => e.preventDefault()}>
-          <label>College Email</label>
-          <input type="email" placeholder="abc@mitsgwl.ac.in" />
+        <button
+          type="button"
+          className="login-btn"
+          onClick={handleGoogleLogin}
+          disabled={submitting || loading}
+        >
+          {submitting ? "Opening Google..." : "Continue with Google"}
+        </button>
 
-          <label>Password</label>
-          <input type="password" placeholder="Enter your password" />
+        {error && (
+          <>
+            <p className="auth-error">{error}</p>
+            <button
+              type="button"
+              className="signup-link"
+              onClick={switchAccount}
+            >
+              Use a different account
+            </button>
+          </>
+        )}
 
-          <button type="submit" className="login-btn">Login</button>
-        </form>
-
-        <div className="auth-divider"><span>or</span></div>
+        <div className="auth-divider">
+          <span>Secure college login</span>
+        </div>
 
         <p className="signup-text">
-          Don't have an account?
-          <NavLink to="/sign" className="signup-link">Sign up</NavLink>
+          First time here? Your account is created automatically.
         </p>
       </div>
 
-      <p className="auth-footnote">Verified with your official college email address</p>
+      <p className="auth-footnote">
+        Only approved college email addresses are accepted
+      </p>
     </div>
   );
 }

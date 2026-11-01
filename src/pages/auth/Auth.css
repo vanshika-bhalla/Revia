@@ -97,3 +97,10 @@
 .signup-link:hover { text-decoration: underline; }
 
 .auth-footnote { margin-top: 22px; color: var(--text-soft); font-size: 12.5px; text-align: center; }
+
+.auth-error { margin: -6px 0 14px; padding: 10px 12px; border-radius: var(--radius-s); background: #FEE2E2; color: var(--danger); font-size: 13px; font-weight: 500; }
+:root[data-theme="dark"] .auth-error { background: #3A1C20; color: #F0A9B1; }
+.auth-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.auth-card select { width: 100%; height: 46px; box-sizing: border-box; padding: 0 12px; margin-bottom: 18px; background: var(--bg); border: 1.5px solid var(--border); border-radius: var(--radius-s); font-size: 14px; font-family: var(--font-body); color: var(--text); outline: none; }
+.auth-card select:focus { border-color: var(--brick); background: var(--surface); }
+.login-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }

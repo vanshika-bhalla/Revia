@@ -1,63 +1,69 @@
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
-:root{
-  /* ---- Fixed brand accents: same in both themes ---- */
-  --ink:        #171833;
-  --paper:      #F1E8D6;
-  --mustard:    #B8863B;
-  --mustard-dk: #96692A;
-  --brick:      #7A1F2B;
-  --brick-dk:   #5E141D;
-  --sage:       #1F5E4A;
-  --sage-bg:    #DCE8E1;
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 
-  /* ---- Theme-aware surface tokens: light theme (default) ---- */
-  --bg:         #F1E8D6;
-  --surface:    #FFFFFF;
-  --surface-2:  #E7DAB9;
-  --text:       #171833;
-  --text-soft:  #4A4763;
-  --border:     #D8C9A3;
+:root {
+  --ink: #15172B;
+  --paper: #F7F5FF;
+  --bg: #F7F6FC;
+  --surface: #FFFFFF;
+  --surface-2: #EEEAFE;
 
-  --font-display: 'Fraunces', 'Georgia', serif;
-  --font-body:    'Space Grotesk', 'Segoe UI', sans-serif;
+  --mustard: #7652F6;
+  --mustard-dk: #5D3CE0;
+  --brick: #7048F4;
+  --brick-dk: #5733D1;
+  --sage: #4D3AB8;
+  --sage-bg: #E9E4FF;
 
-  --radius-s: 6px;
-  --radius-m: 12px;
-  --radius-l: 20px;
+  --text: #17182E;
+  --text-soft: #696982;
+  --border: #E3DFF5;
 
-  --shadow-card: 0 1px 0 rgba(23,24,51,0.06), 0 14px 28px -16px rgba(23,24,51,0.4);
-  --shadow-pop:  0 20px 44px -18px rgba(23,24,51,0.5);
+  --font-display: 'Manrope', 'Segoe UI', sans-serif;
+  --font-body: 'DM Sans', 'Segoe UI', sans-serif;
+
+  --radius-s: 10px;
+  --radius-m: 16px;
+  --radius-l: 24px;
+
+  --shadow-card: 0 8px 28px rgba(43, 31, 95, 0.08);
+  --shadow-pop: 0 20px 50px rgba(43, 31, 95, 0.16);
 }
 
-/* ---- Theme-aware surface tokens: dark theme ---- */
-:root[data-theme="dark"]{
-  --bg:         #1F150C;
-  --surface:    #2B2013;
-  --surface-2:  #382A1B;
-  --text:       #F1E8D6;
-  --text-soft:  #B7B2CC;
-  --border:     #4A3A24;
+:root[data-theme="dark"] {
+  --bg: #101326;
+  --surface: #191D35;
+  --surface-2: #242846;
 
+  --text: #F5F3FF;
+  --text-soft: #B6B4D0;
+  --border: #343858;
 
-  --mustard:    #D9B672;
-  --sage:       #4FA98A;
-  --sage-bg:    #203A32;
+  --mustard: #A995FF;
+  --mustard-dk: #8A72FF;
+  --brick: #A995FF;
+  --brick-dk: #8A72FF;
+  --sage: #B6A8FF;
+  --sage-bg: #292447;
 
-  --shadow-card: 0 1px 0 rgba(0,0,0,0.3), 0 14px 28px -16px rgba(0,0,0,0.6);
-  --shadow-pop:  0 20px 44px -18px rgba(0,0,0,0.7);
+  --shadow-card: 0 8px 28px rgba(0, 0, 0, 0.22);
+  --shadow-pop: 0 20px 50px rgba(0, 0, 0, 0.36);
 }
 
-*,*::before,*::after{
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
-html{
+html {
   scroll-behavior: smooth;
 }
 
-body{
+body {
   margin: 0;
+  min-width: 320px;
+  overflow-x: clip;
   font-family: var(--font-body);
   background: var(--bg);
   color: var(--text);
@@ -65,74 +71,92 @@ body{
   transition: background 0.2s ease, color 0.2s ease;
 }
 
-h1,h2,h3,h4{
+#root {
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: clip;
+}
+
+h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
   color: var(--text);
-  margin: 0;
-  line-height: 1.08;
-}
-
-p{
+  line-height: 1.15;
   margin: 0;
 }
 
-a{
+p {
+  margin: 0;
+}
+
+a {
   color: inherit;
+  -webkit-tap-highlight-color: transparent;
 }
 
-button{
+button, input, textarea, select {
   font-family: var(--font-body);
+  max-width: 100%;
 }
 
-::selection{
-  background: var(--mustard);
-  color: var(--ink);
+button, a {
+  -webkit-tap-highlight-color: transparent;
 }
 
-/* focus visibility, kept simple and consistent everywhere */
+img, video, svg {
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+::selection {
+  background: #DCD2FF;
+  color: #15172B;
+}
+
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
-select:focus-visible{
-  outline: 2px solid var(--brick);
-  outline-offset: 2px;
+select:focus-visible {
+  outline: 2px solid var(--mustard);
+  outline-offset: 3px;
 }
 
-@media (prefers-reduced-motion: reduce){
-  *{
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
-  }
+:where(input, textarea, select) {
+  border-color: var(--border);
 }
 
-/* shared "ticket" button used across the app */
-.btn-primary{
+:where(input, textarea, select):focus {
+  outline-color: var(--mustard);
+}
+
+/* Primary button */
+.btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   padding: 12px 24px;
-  background: linear-gradient(155deg, var(--brick), var(--brick-dk));
-  color: var(--paper);
+  background: linear-gradient(135deg, var(--brick), #9B5CFF);
+  color: #FFFFFF;
   border: none;
-  border-radius: var(--radius-s);
-  font-family: var(--font-body);
-  font-weight: 600;
+  border-radius: 12px;
+  font-weight: 700;
   font-size: 15px;
   cursor: pointer;
-  box-shadow: 0 6px 16px -6px rgba(122,31,43,0.55);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: 0 8px 20px -7px rgba(112, 72, 244, 0.5);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.btn-primary:hover{
+.btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 22px -6px rgba(122,31,43,0.6);
+  box-shadow: 0 10px 22px -6px rgba(112, 72, 244, 0.4);
 }
 
-.btn-secondary{
+/* Secondary button */
+.btn-secondary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -140,39 +164,76 @@ select:focus-visible{
   padding: 12px 24px;
   background: transparent;
   color: var(--text);
-  border: 1.5px solid var(--text);
+  border: 1.5px solid var(--border);
   border-radius: var(--radius-s);
-  font-family: var(--font-body);
   font-weight: 600;
   font-size: 15px;
   cursor: pointer;
-  transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+  transition: transform 0.2s ease, background 0.2s ease;
 }
 
-.btn-secondary:hover{
-  background: var(--text);
-  color: var(--bg);
+.btn-secondary:hover {
+  background: var(--surface-2);
+  border-color: var(--mustard);
   transform: translateY(-2px);
 }
 
-/* ---- theme toggle button, used in Navbar / Sidebar / Auth screens ---- */
-.theme-toggle{
+/* Theme toggle */
+.theme-toggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
   flex-shrink: 0;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   border: 1.5px solid var(--border);
   background: var(--surface);
   color: var(--text);
   font-size: 16px;
   cursor: pointer;
-  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
-.theme-toggle:hover{
+.theme-toggle:hover {
   border-color: var(--mustard);
-  transform: rotate(14deg);
+  transform: rotate(12deg);
+}
+
+/* Common cards */
+.card,
+.product-card,
+.feature-card,
+.category-card {
+  box-shadow: var(--shadow-card);
+}
+
+/* Responsive safeguards */
+@media (max-width: 768px) {
+  h1 {
+    overflow-wrap: anywhere;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 480px) {
+  .btn-primary,
+  .btn-secondary {
+    padding: 11px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }

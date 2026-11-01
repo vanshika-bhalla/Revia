@@ -2,11 +2,13 @@ import "./Navbar.css";
 import { useState } from "react";
 import mark from "../assets/images/mark.svg";
 import { NavLink } from "react-router";
+import { useAuth } from "../context/useAuth";
 import { HiMenuAlt3, HiX } from "react-icons/hi";
-import { ThemeToggle } from "./ThemeToggle/ThemeToggle";
+import { ThemeToggle } from "./ThemeToggle/Themetoggle";
 
 function Navbar() {
   const [open, setOpen] = useState(false);
+  const { user } = useAuth();
 
   return (
     <nav className="navbar">
@@ -26,22 +28,40 @@ function Navbar() {
 
       <ul className={open ? "nav-links open" : "nav-links"}>
         <li>
-          <a href="#Features" onClick={() => setOpen(false)}>Listings</a>
+          <a href="#Features" onClick={() => setOpen(false)}>
+            Listings
+          </a>
         </li>
         <li>
-          <a href="#How-it-Works" onClick={() => setOpen(false)}>How it works</a>
+          <a href="#How-it-Works" onClick={() => setOpen(false)}>
+            How it works
+          </a>
         </li>
         <li>
-          <a href="#FAQ" onClick={() => setOpen(false)}>FAQ</a>
+          <a href="#FAQ" onClick={() => setOpen(false)}>
+            FAQ
+          </a>
         </li>
         <li>
-          <NavLink to="/marketplace" onClick={() => setOpen(false)}>Marketplace</NavLink>
+          <NavLink to="/marketplace" onClick={() => setOpen(false)}>
+            Marketplace
+          </NavLink>
         </li>
         <li className="nav-links-cta">
           <ThemeToggle />
-          <NavLink to="/auth" className="btn" onClick={() => setOpen(false)}>
-            Get started
-          </NavLink>
+          {user ? (
+            <NavLink
+              to="/profile"
+              className="btn"
+              onClick={() => setOpen(false)}
+            >
+              {user.name.split(" ")[0]}
+            </NavLink>
+          ) : (
+            <NavLink to="/auth" className="btn" onClick={() => setOpen(false)}>
+              Get started
+            </NavLink>
+          )}
         </li>
       </ul>
     </nav>

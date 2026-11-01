@@ -1,12 +1,13 @@
 import "./Navbar.css";
 import { useState } from "react";
 import mark from "../assets/images/mark.svg";
-import { NavLink } from "react-router";
+import { NavLink } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 import { HiMenuAlt3, HiX } from "react-icons/hi";
 
 function Navbar() {
   const [open, setOpen] = useState(false);
-
+  const { user } = useAuth();
   return (
     <nav className="navbar">
       <NavLink to="/" className="brand" onClick={() => setOpen(false)}>
@@ -24,14 +25,40 @@ function Navbar() {
       </button>
 
       <ul className={open ? "nav-links open" : "nav-links"}>
-        <li><a href="#Features" onClick={() => setOpen(false)}>Listings</a></li>
-        <li><a href="#How-it-Works" onClick={() => setOpen(false)}>How it works</a></li>
-        <li><a href="#FAQ" onClick={() => setOpen(false)}>FAQ</a></li>
-        <li><NavLink to="/marketplace" onClick={() => setOpen(false)}>Marketplace</NavLink></li>
-        <li className="nav-links-cta">
-          <NavLink to="/auth" className="btn" onClick={() => setOpen(false)}>
-            Get started
+        <li>
+          <a href="#Features" onClick={() => setOpen(false)}>
+            Listings
+          </a>
+        </li>
+        <li>
+          <a href="#How-it-Works" onClick={() => setOpen(false)}>
+            How it works
+          </a>
+        </li>
+        <li>
+          <a href="#FAQ" onClick={() => setOpen(false)}>
+            FAQ
+          </a>
+        </li>
+        <li>
+          <NavLink to="/marketplace" onClick={() => setOpen(false)}>
+            Marketplace
           </NavLink>
+        </li>
+        <li className="nav-links-cta">
+          {user ? (
+            <NavLink
+              to="/profile"
+              className="btn"
+              onClick={() => setOpen(false)}
+            >
+              {user.name.split(" ")[0]}
+            </NavLink>
+          ) : (
+            <NavLink to="/auth" className="btn" onClick={() => setOpen(false)}>
+              Get started
+            </NavLink>
+          )}
         </li>
       </ul>
     </nav>

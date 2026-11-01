@@ -2,9 +2,6 @@ import './Hero.css';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FaSearch } from 'react-icons/fa';
-import book from '../../assets/images/products/book.avif';
-import calculator from '../../assets/images/products/calculator.avif';
-import earphone from '../../assets/images/products/earphone.avif';
 
 export function Hero() {
   const [query, setQuery] = useState('');
@@ -19,7 +16,7 @@ export function Hero() {
     <section className="hero">
       <div className="hero-grid">
         <div className="hero-copy">
-          <p className="hero-kicker">A resale board, just for your college</p>
+          
           <h1>
             Your seniors&rsquo; old textbooks are<br />someone&rsquo;s cheap semester.
           </h1>
@@ -47,7 +44,7 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="hero-board" aria-hidden="true">
+        {/* <div className="hero-board" aria-hidden="true">
           <div className="pin-card card-1">
             <img src={book} alt="" />
             <div className="pin-card-body">
@@ -76,7 +73,7 @@ export function Hero() {
           </div>
 
           <span className="hero-stamp">Campus<br/>verified</span>
-        </div>
+        </div> */}
       </div>
     </section>
   );

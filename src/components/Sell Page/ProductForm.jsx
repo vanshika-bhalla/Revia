@@ -1,8 +1,26 @@
-import axios from 'axios';
-import { useState } from 'react';
+import { useState,useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
+import api, { errorMessage } from '../../api/api';
+
+const EMPTY_FORM = {
+  title:"",
+  description:"",
+  category:"",
+  price:"",
+  condition:"",
+  department:"",
+  location:"",
+  negotiable:false,
+};
+
 export function ProductForm() {
+  const navigate = useNavigate();
+  const fileInputRef = useRef(null);
+  const [imageFile, setImageFile] = useState(null);
+  const [preview, setPreview] = useState("");
+  const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
   const [formData,setFormData] = useState({
-    image:"",
     title:"",
     description:"",
     category:"",
@@ -19,54 +37,111 @@ export function ProductForm() {
       [name]: type === "checkbox" ? checked:value
     });
   };
+  const handleFile = (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      setError("Please choose an image file");
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      setError("Image must be smaller than 5 MB");
+      return;
+    }
+    setError("");
+    setImageFile(file);
+    setPreview(URL.createObjectURL(file));
+  };
+
+   const clearFileInput = () => {
+    if (fileInputRef.current) fileInputRef.current.value = "";
+  };
+
+  const resetForm = () => {
+    setFormData(EMPTY_FORM);
+    setImageFile(null);
+    setPreview("");
+    setError("");
+    clearFileInput();
+  };
+
+  const removePhoto = () => {
+    setImageFile(null);
+    setPreview("");
+    setError("");
+    clearFileInput();
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setError("");
 
-    try{
-      const response = await axios.post("http://localhost:3000/products",formData);
-      console.log(response.data);
-      alert("Product published successfully");
+    if (!imageFile) {
+      setError("Please add a photo of your item");
+      return;
+    }
 
-      setFormData({
-        image:"",
-        title:"",
-        description:"",
-        category:"",
-        price:"",
-        condition:"",
-        department:"",
-        location:"",
-        negotiable:false,
-      });
-    }catch(err){
-      console.log(err);
-      alert("Failed to publish product");
+    setSubmitting(true);
+    try {
+    
+      const data = new FormData();
+      data.append("image", imageFile);
+      const upload = await api.post("/products/upload-image", data);
+
+           const created = await api.post("/products", { ...formData, image: upload.data.imageUrl });
+
+
+      navigate(
+        created.data.product.review_status === "approved" ? "/marketplace" : "/profile",
+        { state: { submitted: true } }
+      );
+    } catch (err) {
+      setError(errorMessage(err, "Failed to publish product"));
+    } finally {
+      setSubmitting(false);
     }
   };
   return (
     <form className="product-form"
     onSubmit={handleSubmit}>
 
-      {/* Page Heading */}
+
       <header className="page-heading">
         <h1>Sell an Item</h1>
         <p>List your product in under a minute.</p>
       </header>
 
-      {/* Photo Upload */}
+      
       <div className="form-section">
-        <h3>Photos</h3>
-        <p>Add up to 6 clear photos of your item.</p>
+        <h3>Photo</h3>
+        <p>Add a clear photo of your item (max 5 MB).</p>
 
-        <div className="photo-upload-box">
-          <p>📷 Drag & Drop photos here</p>
-          <span>or</span>
+                <div className="photo-upload-box">
+          {preview ? (
+            <>
+              <img src={preview} alt="Preview" className="photo-preview" />
+              <button
+                type="button"
+                className="photo-remove-btn"
+                onClick={removePhoto}
+              >
+                Remove photo
+              </button>
+            </>
+          ) : (
+            <p>📷 Choose a photo</p>
+          )}
 
-          <input type="file" multiple />
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="image/*"
+            onChange={handleFile}
+          />
         </div>
       </div>
 
-      {/* Product Details */}
+   
       <div className="form-section">
 
         <label>Product Title</label>
@@ -90,7 +165,7 @@ export function ProductForm() {
         ></textarea>
       </div>
 
-      {/* Category & Price */}
+      
       <div className="form-row">
 
         <div className="form-group">
@@ -101,13 +176,13 @@ export function ProductForm() {
           value={formData.category}
           onChange={handleChange}
           required>
+            <option value="" disabled>Select category</option>
             <option value="Books">Books</option>
             <option value="Electronics">Electronics</option>
+            <option value="Calculators">Calculators</option>
             <option value="Furniture">Furniture</option>
+            <option value="Hostel Items">Hostel Items</option>
             <option value="Stationery">Stationery</option>
-            <option value="Calculator">Calculator</option>
-            <option value="Sports">Sports</option>
-            <option value="Clothing">Clothing</option>
             <option value="Others">Others</option>
           </select>
         </div>
@@ -118,7 +193,7 @@ export function ProductForm() {
           <input
             id="price"
             name="price"
-            type="text"
+            type="number"
             placeholder="₹ 0"
             value={formData.price}
             onChange={handleChange}
@@ -129,7 +204,7 @@ export function ProductForm() {
 
       </div>
 
-      {/* Condition */}
+      
       <div className="form-section">
 
         <h3>Condition</h3>
@@ -177,7 +252,7 @@ export function ProductForm() {
 
       </div>
 
-      {/* Location */}
+
       <div className="form-row">
 
         <div className="form-group">
@@ -208,7 +283,7 @@ export function ProductForm() {
 
       </div>
 
-      {/* Negotiable */}
+      
       <div className="checkbox">
 
         <label>
@@ -221,27 +296,15 @@ export function ProductForm() {
 
       </div>
 
-      {/* Buttons */}
+      {error && <p className="form-error">{error}</p>}
+
+     
       <div className="button-group">
 
-        
         <button
           type="button"
           className="cancel-btn"
-          onClick={() => {
-
-            setFormData({
-              title: "",
-              description: "",
-              category: "",
-              price: "",
-              condition: "",
-              department: "",
-              location: "",
-              negotiable: false
-            });
-
-          }}
+          onClick={resetForm}
         >
           Cancel
         </button>
@@ -249,8 +312,9 @@ export function ProductForm() {
         <button
           type="submit"
           className="publish-btn"
+          disabled={submitting}
         >
-          Publish Listing
+          {submitting ? "Publishing…" : "Publish Listing"}
         </button>
 
       </div>

@@ -1,25 +1,17 @@
-import { useNavigate } from "react-router-dom";
-import { Auth0Provider } from "@auth0/auth0-react";
+import { createRoot } from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
 
-export function Auth0WithRouter({ children }) {
-  const navigate = useNavigate();
+import "./index.css";
+import App from "./App.jsx";
+import { AuthProvider } from "./context/AuthContent.jsx";
+import { Auth0WithRouter } from "./Auth0WithRouter.jsx";
 
-  return (
-    <Auth0Provider
-      domain={import.meta.env.VITE_AUTH0_DOMAIN}
-      clientId={import.meta.env.VITE_AUTH0_CLIENT_ID}
-      cacheLocation="localstorage"
-      useRefreshTokens={true}
-      useRefreshTokensFallback={true}
-      authorizationParams={{
-        redirect_uri: window.location.origin,
-        audience: import.meta.env.VITE_AUTH0_AUDIENCE,
-      }}
-      onRedirectCallback={(appState) =>
-        navigate(appState?.returnTo || "/marketplace", { replace: true })
-      }
-    >
-      {children}
-    </Auth0Provider>
-  );
-}
+createRoot(document.getElementById("root")).render(
+  <BrowserRouter>
+    <Auth0WithRouter>
+      <AuthProvider>
+        <App />
+      </AuthProvider>
+    </Auth0WithRouter>
+  </BrowserRouter>
+);

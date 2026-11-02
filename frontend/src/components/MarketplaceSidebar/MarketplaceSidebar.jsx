@@ -9,7 +9,7 @@ import {
   FaHandshake,
   FaUserShield,
 } from "react-icons/fa";
-import { ThemeToggle } from "../ThemeToggle/ThemeToggle";
+import { ThemeToggle } from "../ThemeToggle/Themetoggle";
 import { useAuth } from "../../context/useAuth";
 
 export function MarketplaceSidebar(){
